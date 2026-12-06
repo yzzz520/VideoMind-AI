@@ -62,12 +62,24 @@ Qdrant
 - RAG 检索必须同时限定 `user_id` 和 `video_id`。
 - 引用必须回到 MySQL 校验并保留时间戳。
 
+### 后端数据访问
+
+```text
+Java 21
+Spring Boot 4.2
+Spring Data JDBC
+MySQL 8
+Flyway
+```
+
+项目不再使用 MyBatis-Plus。当前数据模型以关系表为主，Spring Data JDBC 足以覆盖仓储、事务和聚合读写，同时降低 Spring Boot 4 的第三方 starter 兼容风险。
+
 ## 项目结构
 
 ```text
 VideoMind-AI/
 ├── 前端vue3ts/          # Vue 3 + TypeScript 前端
-├── backendSpringboot/   # Spring Boot 后端、MySQL 迁移与业务编排
+├── ai-Springboot/       # Spring Boot 4.2 后端、MySQL 迁移与业务编排
 ├── ai-service/          # Python AI Worker、ASR、翻译和 RAG
 ├── deploy/              # Docker、Redis、Qdrant、MinIO 等部署配置
 └── 技术文档/             # 架构、接口、模型与开发文档
