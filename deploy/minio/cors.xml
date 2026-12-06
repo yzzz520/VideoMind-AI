@@ -3,7 +3,7 @@
     <CORSRule>
         <AllowedOrigin>http://localhost:5173</AllowedOrigin>
         <AllowedOrigin>http://localhost:8080</AllowedOrigin>
-        <AllowedOrigin>https://37ngns546dv2u4hn07j.traesite.cn</AllowedOrigin>
+        <AllowedOrigin>https://your-frontend.example.com</AllowedOrigin>
         <AllowedMethod>GET</AllowedMethod>
         <AllowedMethod>PUT</AllowedMethod>
         <AllowedMethod>POST</AllowedMethod>
