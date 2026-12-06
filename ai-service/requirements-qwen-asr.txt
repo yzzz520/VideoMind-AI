@@ -1,0 +1,6 @@
+# Install torch/torchaudio CUDA wheels separately before this file.
+# qwen-asr does not declare torch as a normal pip dependency.
+qwen-asr==0.0.6
+transformers==4.57.6
+huggingface-hub>=0.36.2,<1
+modelscope>=1.40

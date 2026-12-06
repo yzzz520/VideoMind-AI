@@ -72,6 +72,8 @@ models/
 **/models/
 model_cache/
 **/model_cache/
+.cache/
+**/.cache/
 *.gguf
 *.safetensors
 *.pt
@@ -132,3 +134,7 @@ appendonly.aof
 # Local OS metadata
 $RECYCLE.BIN/
 System Volume Information/
+
+# Spring Boot profile 配置：含数据库密码与本机绝对路径，禁止入库
+application-*.properties
+!application-example.properties
