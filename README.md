@@ -33,7 +33,7 @@ auto -> 先检测语言，再进入对应路线
 ### 翻译
 
 ```text
-Qwen3.5 4B / 9B
+Qwen3.5 9B
 Ollama
 ```
 
