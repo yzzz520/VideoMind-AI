@@ -1,8 +1,8 @@
 # VideoMind AI
 
-一个跑在自己电脑上的 AI 字幕翻译工具。扔一个视频进去，它给你吐出双语外挂字幕。
+本地部署的 AI 视频字幕翻译平台。上传视频后自动完成语音识别、时间轴对齐、语义断句、翻译和字幕导出，全程不依赖云端 API。
 
-语音识别、时间轴对齐、断句、翻译、导出，整条链路都在本地。不调用任何云端 API——不用联网、不用按分钟付费、片子也不往外传。
+做这个的起因是看外语片找不到合适的中文字幕。现成的在线工具要么按分钟收费，要么得把整部片子传到别人的服务器上，长视频还经常被限流。把整条链路搬到本机，用一张消费级显卡跑完，这些限制就都不成立了。
 
 ## 能做什么
 
@@ -102,7 +102,7 @@ cp ai-Springboot/src/main/resources/application-example.properties \
    ai-Springboot/src/main/resources/application-dev.properties
 ```
 
-打开它，把所有 `<...>` 占位符换成自己机器上的真实路径和数据库密码。
+打开它，把所有 `<...>` 占位符换成本机的真实路径和数据库密码。
 
 **4. 构建**
 
@@ -147,18 +147,18 @@ VideoMind-AI/
 
 ## 管理员账号
 
-系统不会自己造一个管理员出来。第一个注册的人就是普通用户 `USER`。
+系统不会自动创建管理员账号。第一个注册的人是普通用户 `USER`。
 
-想进后台看全局数据、清任务，注册完执行一句：
+需要后台权限时，注册后执行：
 
 ```sql
-UPDATE sys_user SET role = 'ADMIN' WHERE username = '你的用户名';
+UPDATE sys_user SET role = 'ADMIN' WHERE username = 'your-username';
 ```
 
 重新登录，页面上就有后台入口了。角色只有两级——普通用户，和能进后台的维护者。
 
 ## 配置与安全
 
-数据库密码和 JWT 密钥都在 `application-dev.properties` 里，这个文件被 `.gitignore` 挡在门外，不会进仓库。
+数据库密码和 JWT 密钥都在 `application-dev.properties` 里，该文件已被 `.gitignore` 排除，不会进仓库。
 
-仓库里放的是一份模板 `application-example.properties`，尖括号里全是占位符，照着填就行。JWT 密钥别偷懒留空，随便生成一串够长的随机字符串。
+仓库里放的是一份模板 `application-example.properties`，尖括号里全是占位符，照着填即可。JWT 密钥需要自行生成一串足够长的随机字符串，不能留空。
